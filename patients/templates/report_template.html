@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #000;
+    margin: 40px;
+}
+
+/* ----- HEADER SECTION ----- */
+.header {
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    padding-bottom: 6px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #000;
+}
+
+/* Sub address text below header */
+.header-sub {
+    text-align: center;
+    font-size: 13px;
+    margin-top: -5px;
+    margin-bottom: 10px;
+}
+
+/* ----- IDENTIFIER HIGHLIGHT BOX ----- */
+.id-box {
+    width: 100%;
+    border: 2px solid #000;
+    padding: 10px 12px;
+    margin-bottom: 20px;
+    background: #f9f9f9;
+}
+
+.id-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.id-left, .id-right {
+    width: 48%;
+}
+
+/* ----- SECTION HEADING ----- */
+.section-title {
+    background: #d9edf7;
+    border: 1px solid #31708f;
+    padding: 7px;
+    margin-top: 20px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* ----- TABLE FORMATTING ----- */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 15px;
+    margin-top: 5px;
+}
+
+.table th {
+    background: #f5f5f5;
+    border: 1px solid #444;
+    padding: 6px;
+    font-weight: bold;
+    font-size: 12px;
+    width: 35%;
+}
+
+.table td {
+    border: 1px solid #444;
+    padding: 6px;
+    vertical-align: top;
+    font-size: 12px;
+}
+
+/* ----- IMAGE BLOCK ----- */
+.image-block {
+    text-align: center;
+    margin-top: 10px;
+}
+
+/* ----- PARAGRAPH SECTION ----- */
+p {
+    font-size: 12px;
+    text-align: justify;
+    margin-top: 8px;
+}
+
+/* ----- SIGNATURE BLOCK ----- */
+.signature-block {
+    margin-top: 40px;
+    width: 100%;
+}
+
+.signature {
+    width: 45%;
+    display: inline-block;
+    vertical-align: top;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.signature-line {
+    margin-top: 45px;
+    border-top: 1px solid #000;
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-top: 2px;
+}
+
+/* ----- FOOTER ----- */
+.footer {
+    position: fixed;
+    bottom: 15px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 10px;
+    color: #555;
+    border-top: 1px solid #ccc;
+    padding: 6px 40px 0 40px;
+    line-height: 1.3;
+}
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    Genomics & Molecular Medicine Unit
+</div>
+<div class="header-sub">
+    CSIR – Institute of Genomics and Integrative Biology,<br>
+    New Delhi – 110007
+</div>
+
+<!-- IDENTIFIER BOX -->
+<div class="id-box">
+    <div class="id-row">
+        <div class="id-left">Sample ID: {{ patient.sample_id }}</div>
+        <div class="id-right">Report ID: {{ patient.report_id }}</div>
+    </div>
+    <div class="id-row">
+        <div class="id-left">Name: {{ patient.name }}</div>
+        <div class="id-right">Age: {{ patient.age }}</div>
+    </div>
+    <div class="id-row">
+        <div class="id-left">Sex: {{ patient.sex }}</div>
+        <div class="id-right"></div>
+    </div>
+</div>
+
+<!-- CLINICAL INFO -->
+<div class="section-title">Clinical Information</div>
+<table class="table">
+<tr><th>Disease / Trait</th><td>{{ patient.disease }}</td></tr>
+<tr><th>Hospital</th><td>{{ patient.hospital }}</td></tr>
+<tr><th>Clinician</th><td>{{ patient.clinician }}</td></tr>
+<tr><th>Collection Date</th><td>{{ patient.collection_date }}</td></tr>
+<tr><th>Received Date</th><td>{{ patient.received_date }}</td></tr>
+<tr><th>Report Date</th><td>{{ patient.report_date }}</td></tr>
+</table>
+
+<!-- VARIANT SECTION -->
+<div class="section-title">Variant Summary</div>
+<table class="table">
+<tr><th>Gene</th><td>{{ variant.gene }}</td></tr>
+<tr><th>Variant</th><td>{{ variant.variant }}</td></tr>
+<tr><th>Zygosity</th><td>{{ variant.zygosity }}</td></tr>
+<tr><th>Classification</th><td>{{ variant.classification }}</td></tr>
+<tr><th>Inheritance</th><td>{{ patient.inheritance }}</td></tr>
+<tr><th>Test Performed</th><td>{{ patient.test_performed }}</td></tr>
+<tr><th>Copy Number Variants</th><td>{{ patient.copy_number_variants }}</td></tr>
+</table>
+
+<!-- IMAGE -->
+{% if image_base64 %}
+<div class="section-title">Sanger Validation</div>
+<div class="image-block">
+    <img src="data:image/png;base64,{{ image_base64 }}" width="500" />
+</div>
+{% endif %}
+
+<!-- DESCRIPTION -->
+<div class="section-title">Description</div>
+<p>{{ patient.description }}</p>
+
+<!-- LIMITATIONS -->
+<div class="section-title">Limitations</div>
+<p>{{ patient.limitation }}</p>
+
+<!-- REFERENCES -->
+<div class="section-title">References</div>
+<p>{{ patient.references }}</p>
+
+<!-- SIGNATURES -->
+<div class="signature-block">
+    <div class="signature">
+        <div class="signature-line"></div>
+        <strong>Scientist / Analyst</strong><br>
+        CSIR – IGIB
+    </div>
+
+    <div class="signature">
+        <div class="signature-line"></div>
+        <strong>Lab Medical Director</strong><br>
+        CSIR – IGIB
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    <em>
+        *This report was generated during the course of a research investigation.  
+        No charges were levied from the patient or the referring hospital for this assay.  
+        This report is to be used for research purposes only and requires clinical correlation.  
+        This report is not valid for any medico-legal purpose.  
+        The research was funded by CLP-0048.  
+        All the data usage rights are reserved by CSIR-IGIB.  
+        Raw data is available on request.  
+        All the annotations and interpretations are based on the current information and knowledge  
+        and subjected to change over the time period.
+    </em>
+</div>
+
+</body>
+</html>

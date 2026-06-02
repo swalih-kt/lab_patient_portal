@@ -1,0 +1,11 @@
+Sample id	Name	Age	Sex	Gene	Variant	Zygosity	Disease/Trait	Inheritance	Classification	Hospital	clinician
+GDN5015	Aditya Raj	5  years 6 months	Male	MBD5	Exon8:c.C814T:p.P272S   chr2:g.148489613:T>G  GRCh38/hg38	Heterozygous	ASD	Autosomal Dominant	VUS - not enough evidence	AIIMS	Dr. Jhon
+GDN5121	Aarav Sajag	3 years	Male	ASH1L	Exon10:c.G6232A:p.V2078I   chr1:g.155378381:C>T  GRCh38/hg38	Heterozygous	ASD	Autosomal Dominant	Likely pathogenic (V)	AIIMS	Dr. Jhon
+GDN6751	Prashisti Pandey	3 years	Male	HIVEP2	Exon10:c.C6536T:p.P2179L   chr6:g.142753912:G:A  GRCh38/hg38	Heterozygous	ASD	Autosomal Dominant	VUS - not enough evidence	AIIMS	Dr. Jhon
+GDN6898	Prajjwal	9 years 3months	Male	NR4A2	Exon6:c.A1304G:p.Q435R   chr2:g.156326775:T:C  GRCh38/hg38	Heterozygous	ASD	Autosomal Dominant	VUS - not enough evidence	AIIMS	Dr. Jhon
+GDN7637	Shaurya	3 years	Male	TANC2	Exon23:c.G3712A:p.D1238N   chr17:g.63413578:G:A  GRCh38/hg38	Heterozygous	ASD	Autosomal Dominant	VUS - not enough evidence	AIIMS	Dr. Jhon
+GDN7956	Ranjan	8 years	Male	TCF20	Exon2:c.C5365T:p.R1789C   chr22:g.42209941:G:A  GRCh38/hg38	Heterozygous	ASD	Autosomal Dominant	VUS - not enough evidence	AIIMS	Dr. Jhon
+GDN7957	Auyansh Singh	2 years	Male	NFIB	Exon2:c.C196T:p.P66S   chr9:g.14307355:G:A  GRCh38/hg38	Heterozygous	ASD	Autosomal Dominant 	VUS - not enough evidence	AIIMS	Dr. Jhon
+GDN9951	Shivansh	3 years	Male	TCF20	Exon2:c.A815T:p.Y272F   chr22:g.42214491:T:A  GRCh38/hg38	Heterozygous	ASD	Autosomal Dominant	VUS - not enough evidence	AIIMS	Dr.Krishna
+GDN9974	Yuvraj	5 years	Male	AUTS2	Exon7:c.C746A:p.P249Q   chr7:g.70762873:C:A  GRCh38/hg38	Heterozygous	ASD	Autosomal Dominant	VUS - not enough evidence	GMC	Dr.Krishna
+GDN9974	Yuvraj	5 years	Male	HIVEP2	Exon5:c.C3122T:p.A1041V   chr6:g.142771617:G:A  GRCh38/hg38	Heterozygous	ASD	Autosomal Dominant	VUS - not enough evidence	GMC	Dr.Krishna

@@ -1,0 +1,41 @@
+# Virtual environment
+venv/
+env/
+
+# Database files
+db.sqlite3
+*.sqlite3
+
+# Backup files
+data_backup.json
+data_backup_new.json
+data_backup_clean.json
+data_backup_fixed.json
+data_final.json
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Media files (uploaded images/PDFs)
+media/
+
+# Environment variables
+.env
+*.env
+
+# VS Code settings
+.vscode/
+
+# Windows files
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Static files collected
+staticfiles/

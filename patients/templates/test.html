@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Clinical Report - A4 Format</title>
+
+<!-- Bootstrap CDN -->
+<link
+  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+  rel="stylesheet">
+
+<style>
+
+/* A4 STRUCTURE */
+@page {
+    size: A4;
+    margin: 20mm;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: #003366;
+    background: white;
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 0;
+}
+
+/* PAGE CONTENT BOX */
+.page {
+    padding: 20mm;
+    height: auto;
+}
+
+/* PAGE NUMBER */
+.page-number {
+    text-align: right;
+    font-size: 13px;
+    color: #000;
+}
+
+/* HEADERS */
+.header-title {
+    text-align: center;
+    font-weight: bold;
+    color: #003366;
+    margin-top: 10px;
+}
+
+.sub-header {
+    text-align: center;
+    font-size: 14px;
+    margin-top: -8px;
+    color: #003366;
+}
+
+.section-title {
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 35px;
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+/* BOXES */
+.info-box {
+    background: #e8edf5;
+    padding: 12px 14px;
+    border-radius: 3px;
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+.blue-bar {
+    background: #00a3e0;
+    color: #ffffff;
+    padding: 6px 10px;
+    margin-top: 30px;
+    font-weight: bold;
+}
+
+.gray-box {
+    border: 1px solid #00a3e0;
+    padding: 6px 10px;
+    margin-top: -1px;
+}
+
+/* TABLE FORMATTING */
+.table {
+    border: 1px solid #00a3e0;
+}
+
+.table th, .table td {
+    border: 1px solid #00a3e0 !important;
+}
+
+/* FONT COLOR */
+b {
+    color: #003366;
+}
+
+/* PRINT BEHAVIOR */
+@media print {
+    html, body {
+        width: 210mm;
+        height: 297mm;
+    }
+    .page {
+        page-break-after: always;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+<div class="page-number">Page 1</div>
+
+<!-- HEADER -->
+<h4 class="header-title">
+    Genomics and Molecular Medicine Unit <br>
+    CSIR - Institute of Genomics and Integrative Biology (CSIR-IGIB),
+</h4>
+
+<p class="sub-header">
+    North Campus, Mall Road, New Delhi-110007
+</p>
+
+<!-- PAGE TITLE -->
+<div class="section-title">RESEARCH REPORT</div>
+
+<!-- SAMPLE ROW 1 -->
+<div class="row">
+
+    <div class="col-md-4">
+        <div class="info-box">
+            <b>Sample ID</b> : GDN10897 <br>
+            <b>Referred by</b> : Dr. Shefali Gulati
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="info-box">
+            <b>Date Received</b> : 17/03/2025 <br>
+            <b>Hospital Ref ID</b> : 102690228
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="info-box">
+            <b>Age</b> : 8 years <br>
+            <b>Place</b> : New Delhi
+        </div>
+    </div>
+
+</div>
+
+<!-- SAMPLE ROW 2 -->
+<div class="row mt-2">
+
+    <div class="col-md-4">
+        <div class="info-box">
+            <b>Name</b> : Ranveer <br>
+            <b>Reported on</b> : 17/03/2025
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="info-box">
+            <b>Sex</b> : Male
+        </div>
+    </div>
+
+</div>
+
+
+<!-- TEST PERFORMED -->
+<div class="blue-bar">TEST PERFORMED</div>
+<div class="gray-box">
+    Whole Exome Sequencing and Global screening array
+</div>
+
+<!-- INDICATION -->
+<div class="blue-bar">INDICATION</div>
+<div class="gray-box">
+    Autism Spectrum Disorder
+</div>
+
+<!-- COPY NUMBER VARIANTS -->
+<div class="blue-bar mt-4">COPY NUMBER VARIANTS</div>
+
+<div class="gray-box" style="border:none; padding-left:0; padding-top:12px; font-size:14px;">
+    No significant CNVs for the given clinical indications were detected
+</div>
+
+
+<!-- VARIANTS RELEVANT -->
+<div class="blue-bar mt-4">VARIANTS RELEVANT TO INDICATION</div>
+
+<table class="table table-bordered text-center align-middle" style="font-size:13px;">
+    <thead style="background:#00a3e0; color:#fff;">
+        <tr>
+            <th>Gene</th>
+            <th>Variant</th>
+            <th>Zygosity</th>
+            <th>Disease/Trait</th>
+            <th>Inheritance of Variant</th>
+            <th>Classification</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr>
+            <td><i>SMARCA2</i></td>
+            <td>
+                Exon25:c.C3479G:p.A1160G <br>
+                chr9:2115844:C&gt;G <br>
+                GRCh38/hg38
+            </td>
+            <td>De Novo heterozygous</td>
+            <td>ID/epilepsy/dysmorphism</td>
+            <td>AD</td>
+            <td>Likely Pathogenic</td>
+        </tr>
+    </tbody>
+</table>
+
+
+<!-- CLINICAL CORRELATION -->
+<div class="blue-bar mt-4">CLINICAL CORRELATION AND INTERPRETATION</div>
+
+<div class="gray-box" style="border:none; padding-left:0; padding-top:12px; font-size:14px;">
+    <b>Clinical features at presentation:</b>
+    <br><br>
+</div>
+
+
+<!-- FOOTNOTE -->
+<p style="font-size:11px; color:#003366; margin-top:40px; line-height:1.5; text-align:justify;">
+    *This report was generated during the course of a research investigation. No charges were levied from the patient or 
+    the referring hospital for this assay. This report is to be used for research purposes only and requires clinical correlation. 
+    This report is not valid for any medico-legal purpose. The research was funded by CLP-0048. All the data usage rights are 
+    reserved by CSIR-IGIB. Raw data is available on request. All the annotations and interpretations are based on the current 
+    information and knowledge and subjected to change over the time period.
+</p>
+
+</div>
+<div class="page">
+
+<div class="page-number">Page 2</div>
+
+<p style="text-align:justify; margin-top:20px;">
+<b>Ranveer</b>, an 8-year-old male, presented with developmental concerns, including poor socialization, 
+poor communication, poor eye contact, motor stereotypes, and fixed routines and interests. The onset 
+of symptoms occurred at 6 months of age, with a formal diagnosis made at 4 years. His clinical 
+presentation is further complicated by hyperactivity, inattention, and aggression. Examination reveals 
+distinctive dysmorphic features, including a bulbous nose, protruding lips, and downward slanting 
+eyes. He has a history of intellectual disability, epilepsy, and dysmorphic features, along with 
+antenatal history and a sibling without developmental concerns. His management includes ABA 
+therapy and medications such as phenytoin, levetiracetam, clobazam, and risperidone. 
+Developmental assessment showed global developmental delay (DQ &lt;50) in various domains.
+</p>
+
+<p style="text-align:justify;">
+Mutation screening of the whole exome sequencing using the Illumina TruSeq exome kit on NovaSeq 
+6000 analysis revealed a de novo heterozygous missense NM_003070.3:c.C3479G:p.A1160G in the 
+<em>SMARCA2</em> gene (NM_001040114) with genomic coordinates 
+chr9:2115844:C&gt;G(GRCh38/hg38). Pathogenicity predictions for the <em>SMARCA2</em> variant were assessed 
+using SIFT, PolyPhen, and CADD, yielding results of damaging for both SIFT and Polyphen and a CADD 
+score of 33. This variant is not present in control population databases i.e. 1000 genome, gnomAD, 
+and ExAC. The variant, p.A1160G is classified as likely pathogenic according to The American 
+College of Medical Genetics and Genomics (ACMG) guidelines and criteria classification. The <em>SMARCA2</em> 
+gene encodes the catalytic subunit of the SWI/SNF complex, which is involved in chromatin remodeling and gene 
+expression. Mutations in genes that encode SWI/SNF complex subunits have been linked to a number 
+of neurodevelopmental disorders, including ASD. This variant has been previously reported in the 
+literature in a patient diagnosed with Nicolaides-Baraitser Syndrome (NCBRS). Validation using 
+targeted PCR followed by capillary sequencing is attached in Annexure I.
+</p>
+
+<p style="text-align:justify;">
+A screenshot of Integrative Genomics Viewer (IGV) tool depicting the variant in the whole exome 
+sequencing of the proband is attached in Annexure I.
+</p>
+
+<p style="text-align:justify;">
+Global Screening Array was also performed to detect copy number variants (CNVs), but no CNVs 
+relevant to the patient's condition were identified.
+</p>
+
+
+<!-- RECOMMENDATIONS -->
+<div class="blue-bar">RECOMMENDATIONS</div>
+<p style="text-align:justify; padding:8px;">
+The DNA test report results should be interpreted in the context of the patient's medical condition and 
+clinical evaluation along with family history, and racial/ethnic background. Please note that variant 
+classification or interpretation may change over time if more information becomes available. 
+Re-evaluation of the data is recommended on an annual basis and may be requested by a medical 
+provider.
+</p>
+
+
+<!-- TEST METHODOLOGY -->
+<div class="blue-bar">TEST METHODOLOGY</div>
+
+<ul style="margin-top:10px; font-size:14px;">
+    <li>Whole exome sequencing using NovaSeq (Illumina TruSeq exome library preparation kit) at the coverage of 149X.</li>
+</ul>
+
+
+<!-- FOOTNOTE -->
+<p style="font-size:11px; color:#003366; margin-top:40px; line-height:1.5; text-align:justify;">
+    *This report was generated during the course of a research investigation. No charges were levied from the patient or 
+    the referring hospital for this assay. This report is to be used for research purposes only and requires clinical correlation. 
+    This report is not valid for any medico-legal purpose. The research was funded by CLP-0048. All the data usage rights are 
+    reserved by CSIR-IGIB. Raw data is available on request. All the annotations and interpretations are based on the current 
+    information and knowledge and subjected to change over the time period.
+</p>
+
+</div>
+<!-- ============================= -->
+<!--         PAGE 3 START          -->
+<!-- ============================= -->
+
+<div class="page">
+    <h4 style="text-align: right; font-size: 12px; margin-top: 0;">Page 3</h4>
+
+    <!-- GLOBAL SCREENING ARRAY SECTION -->
+    <h3 class="section-title">GLOBAL SCREENING ARRAY</h3>
+    <ul>
+        <li>
+            Global Screening Array was performed using ISCAN (using Infinium Global Screening 
+            Array-v3.0), with average call rate above 98 percent.
+        </li>
+    </ul>
+
+    <!-- LIMITATIONS SECTION -->
+    <h3 class="section-title">LIMITATIONS</h3>
+    <p style="text-align: justify;">
+        It is to be noted that not all genetic variants causative of a specific disease or trait are known and 
+        identified. This report is limited to only well-known and annotated genetic variants based on a 
+        knowledgebase and evidence level at point in time. Please note that variant classification and/or 
+        interpretation may change over lifetime. No information is currently available about some novel 
+        variants which may be present in an assayed human genome not present in known clinical database, 
+        that is classified to not cause disease. A number of salient aspects, including Trio/parental 
+        segregation, functional assay may help determine whether a variant is pathogenic. It is important 
+        to understand that these sequencing based methods are complex and evolving, and do not 
+        completely assay the entire genome. The Global Screening Array results are only based on probes 
+        available, which may miss variants. Small insertion, deletion or inversion variants may not be 
+        reliably detected even using bioinformatics pipelines. Additionally, not all pathogenic variants 
+        in regions with complex genome architecture may be detected. GSA has limited ability to detect low 
+        mosaicism, copy number gain or loss is not complete. GSA might fail to detect cryptic rearrangements 
+        including inversion, translocation or repeats. Complex genomic abnormalities and structural variants 
+        are not reported unless explicitly validated using complementary data. Presence of common variants 
+        such as polymorphisms in adjacent areas may also affect reliable calling. Analytical validity and 
+        accuracy for concurrent signal groups. Variant classification by GSA require confirmation using 
+        orthogonal methods like RT-PCR, MLPA or chromosomal studies. The performance of the array 
+        is also affected by DNA quality, sample contamination, or other technical issues.
+    </p>
+
+    <!-- REFERENCES SECTION -->
+    <h3 class="section-title">REFERENCES</h3>
+
+    <ol>
+        <li>
+            Valanca, A. M., Sankar, A., van der Sluis, P. I., Satterstrom, F. K., Fu, I., Talukdar, M. E., 
+            Weganza, S. A. S., Santan, G. E., Waj, E., Radody, C. (2023). Landscape of mSW/SMCH complex gene 
+            mutations in neurodevelopmental disorders. Nature Genetics, 55(8), 1400–1406. 
+            https://doi.org/10.1038/s41588-023-01345-5
+        </li>
+
+        <li>
+            Liu, P., Wang, R., Xing, F., Xu, Q. (2020). Novel pathogenic SMARCA2 variant in autism.
+            Journal of Neuropsychiatric Genetics, 179(6), 1120–1129.
+            https://doi.org/10.1016/j.jng.2020.02.008
+        </li>
+
+        <li>
+            Lee, Y., Choi, Y., Seo, M., Kim, H., Geum, K., Im, J., Cho, H., Choi, I., Choi, I. H., Yoo, H., 
+            Kim, Y., Lee, J. (2018). Clinical and molecular spectra of patients with SWI/SNF complex gene 
+            mutations: Intellectual disability disorders in Korea. BMC Medical Genomics, 11(4), 255. 
+            https://doi.org/10.1186/s12929-018-0514-6
+        </li>
+    </ol>
+
+    <!-- FOOTER -->
+    <div class="footer" style="font-size: 9px; margin-top: 20px; text-align: justify; color: #000;">
+        *This report was generated during the course of a research investigation. No charges were levied from 
+        the patient or the referring hospital for this assay. This report is to be used for research purposes 
+        only and requires clinical correlation. This report is not valid for any medico-legal purpose. The 
+        research was funded by CLP-0048. All the data usage rights are reserved by CSIR-IGIB. Raw data is 
+        available on request. All the annotations and interpretations are based on the current information and 
+        knowledge and subjected to change over the time period.
+    </div>
+
+</div>
+<br><br><br>
+<!-- ============================= -->
+<!--         PAGE 4 START          -->
+<!-- ============================= -->
+
+<div class="page">
+    <h4 style="text-align: right; font-size: 12px; margin-top: 0;">Page 4</h4>
+
+    <h3 class="section-title" style="margin-top: 30px;">Annexure I</h3>
+
+    <h4 style="margin-bottom: 5px;">Figure 1 : Pedigree of GDN10897</h4>
+
+    <!-- PEDIGREE IMAGE -->
+    <div style="text-align: center; margin-top: 20px; margin-bottom: 40px;">
+        <img src="C:/Users/MOHAMMED SWALIH KT/Downloads/report_files/pedgree.png" 
+             alt="Pedigree" 
+             style="max-width: 450px; width: 100%; height: auto;">
+    </div>
+
+    <!-- IMAGE LABEL -->
+    <p style="text-align: center; font-size: 12px; margin-top: -10px;">
+        Affected Individual (GDN10897)
+    </p>
+
+    <!-- FOOTER -->
+    <div class="footer" 
+         style="font-size: 9px; margin-top: 300px; text-align: justify; color: #000;">
+        *This report was generated during the course of a research investigation. No charges were 
+        levied from the patient or the referring hospital for this assay. This report is to be used 
+        for research purposes only and requires clinical correlation. This report is not valid for 
+        any medico-legal purpose. The research was funded by CLP-0048. All the data usage rights 
+        are reserved by CSIR-IGIB. Raw data is available on request. All the annotations and 
+        interpretations are based on the current information and knowledge and subjected to change 
+        over the time period.
+    </div>
+</div>
+<br><br><br>
+<!-- ============================= -->
+<!--         PAGE 5 START          -->
+<!-- ============================= -->
+
+<div class="page">
+
+    <!-- PAGE NUMBER -->
+    <h4 style="text-align: right; font-size: 12px; margin-top: 0;">
+        Page 5
+    </h4>
+
+    <!-- TITLE -->
+    <h4 style="font-size: 14px; margin-bottom: 25px;">
+        Figure 2: Graphical representation of the likely pathogenic variant identified in GDN10897 at the locus 
+        chr9:2115844:C>G.
+    </h4>
+
+    <!-- IGV IMAGE -->
+    <div style="text-align:center; margin-top:20px; margin-bottom:30px;">
+        <img src="C:/Users/MOHAMMED SWALIH KT/Downloads/report_files/igv.png" 
+             alt="IGV Variant View" 
+             style="max-width: 600px; width: 100%; height: auto; border:1px solid #ccc;">
+    </div>
+
+    <!-- LABEL -->
+    <p style="text-align:left; font-size:12px; margin-left:20px;">
+        <b>GDN10897</b>
+    </p>
+
+    <!-- FOOTNOTE -->
+    <div style="font-size: 9px; 
+                margin-top: 200px; 
+                color: #000; 
+                text-align:justify;">
+        *This report was generated during the course of a research investigation. 
+        No charges were levied from the patient or the referring hospital for this assay. 
+        This report is to be used for research purposes only, and requires clinical correlation. 
+        This report is not valid for any medico-legal purpose. The research was funded by 
+        CLP-0048. All the data usage rights are reserved by CSIR-IGIB. Raw data is available 
+        on request. All the annotations and interpretations are based on the current 
+        information and knowledge and subjected to change over the time period.
+    </div>
+
+</div>
+<br><br><br>
+<!-- ============================= -->
+<!--         PAGE 6 START          -->
+<!-- ============================= -->
+
+<div class="page">
+
+    <!-- PAGE NUMBER -->
+    <h4 style="text-align: right; font-size: 12px; margin-top: 0;">
+        Page 6
+    </h4>
+
+    <!-- HEADER -->
+    <h4 style="font-size: 14px; margin-bottom: 20px;">
+        Figure 3: Sanger Validation for GDN10897
+    </h4>
+
+    <!-- PROBAND LABEL -->
+    <p style="text-align:center; font-size:13px; margin-bottom:8px;">
+        <b>GDN10897 (Proband)</b><br>
+        Exon25:c.C3479G:p.A1160G<br>
+        <span style="color:#003366; font-weight:bold;">
+            Heterozygous, De Novo, Likely Pathogenic
+        </span>
+    </p>
+
+    <!-- MAIN SANGER IMAGE -->
+    <div style="text-align:center; margin-bottom:30px;">
+        <img src="C:/Users/MOHAMMED SWALIH KT/Downloads/report_files/sanger.jpg" 
+             alt="Sanger Proband View"
+             style="max-width: 650px; width: 100%; height: auto; border:1px solid #ccc;">
+    </div>
+
+    <!-- BELOW IMAGE ROW -->
+    <div style="width:100%; display:flex; justify-content:center; gap:40px;">
+
+        <!-- FATHER SECTION -->
+        <div style="text-align:center;">
+            <p style="font-size:12px;">
+                <b>GDN10898 (Father)</b><br>
+                Exon25:c.C3479G:p.A1160G<br>
+                Homozygous, No Mutation
+            </p>
+
+            <img src="C:/Users/MOHAMMED SWALIH KT/Downloads/report_files/sanger.jpg"
+                 alt="Sanger Father View"
+                 style="max-width:280px; width:100%; height:auto; border:1px solid #ccc;">
+        </div>
+
+        <!-- MOTHER SECTION -->
+        <div style="text-align:center;">
+            <p style="font-size:12px;">
+                <b>GDN10899 (Mother)</b><br>
+                Exon25:c.C3479G:p.A1160G<br>
+                Homozygous, No Mutation
+            </p>
+
+            <img src="C:/Users/MOHAMMED SWALIH KT/Downloads/report_files/sanger.jpg"  
+                 alt="Sanger Mother View"
+                 style="max-width:280px; width:100%; height:auto; border:1px solid #ccc;">
+        </div>
+
+    </div>
+
+    <!-- FOOTNOTE -->
+    <div style="font-size: 9px; 
+                margin-top: 120px; 
+                color: #000; 
+                text-align:justify;">
+        *This report was generated during the course of a research investigation. 
+        No charges were levied from the patient or the referring hospital for this assay. 
+        This report is to be used for research purposes only, and requires clinical correlation. 
+        This report is not valid for any medico-legal purpose. The research was funded by 
+        CLP-0048. All the data usage rights are reserved by CSIR-IGIB. Raw data is available 
+        on request. All the annotations and interpretations are based on the current 
+        information and knowledge and subjected to change over the time period.
+    </div>
+
+</div>
+<br><br><br>
+<!-- ============================= -->
+<!--         PAGE 7 START          -->
+<!-- ============================= -->
+
+<div class="page">
+
+    <!-- PAGE NUMBER -->
+    <h4 style="text-align: right; font-size: 12px; margin-top: 0;">
+        Page 7
+    </h4>
+
+    <!-- TITLE -->
+    <h4 style="font-size: 14px; margin-bottom: 25px;">
+        Table 1 : List of primer used for sanger validation
+    </h4>
+
+    <!-- PRIMER TABLE -->
+    <table class="table table-bordered text-center align-middle"
+           style="width: 70%; font-size: 13px; margin-bottom: 40px;">
+
+        <thead style="background:#00a3e0; color:white;">
+            <tr>
+                <th>Primer Name</th>
+                <th>Sequence</th>
+                <th>Tm</th>
+                <th>Product Size</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>S_MARCA2_FP</td>
+                <td>CAGGACGTCAGCTGCAT</td>
+                <td>60.2</td>
+                <td>207bp</td>
+            </tr>
+
+            <tr>
+                <td>S_MARCA2_RP</td>
+                <td>CTTTGGTCGAAAGTCCCG</td>
+                <td>63.6</td>
+                <td></td>
+            </tr>
+        </tbody>
+
+    </table>
+
+    <!-- END REPORT LINE -->
+    <p style="text-align:center; margin-top:60px; color:#003366;">
+        -------------------------------------End of Report-------------------------------------
+    </p>
+
+    <!-- FOOTNOTE -->
+    <p style="font-size:11px; 
+              color:#003366; 
+              margin-top:90px; 
+              line-height:1.5; 
+              text-align:justify;">
+
+        *This report was generated during the course of a research investigation. 
+        No charges were levied from the patient or the referring hospital for this assay. 
+        This report is to be used for research purposes only and requires clinical correlation. 
+        This report is not valid for any medico-legal purpose. The research was funded by 
+        CLP-0048. All the data usage rights are reserved by CSIR-IGIB. Raw data is available 
+        on request. All the annotations and interpretations are based on the current 
+        information and knowledge and subjected to change over the time period.
+
+    </p>
+
+</div>
+<br><br><br>
+
+
+</body>
+</html>

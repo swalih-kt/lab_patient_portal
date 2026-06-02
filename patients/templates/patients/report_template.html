@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<title>Clinical Research Report</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+/* PAGE SETUP */
+@page {
+    size: A4;
+    margin: 20mm 20mm 30mm 20mm; /* extra bottom space for footer */
+    @top-right {
+        content: "Page " counter(page);
+        font-size: 12px;
+        color: #000;
+    }
+    @bottom-center {
+        content: "*This report was generated during the course of a research investigation. No charges were levied from the patient or the referring hospital for this assay. This report is to be used for research purposes only and requires clinical correlation. This report is not valid for any medico-legal purpose. The research was funded by CLP-0048. All the data usage rights are reserved by CSIR-IGIB. Raw data is available on request. All the annotations and interpretations are based on the current information and knowledge and subjected to change over the time period.";
+        font-size: 9px;
+        color: #000;
+        font-style: italic;
+        text-align: justify;
+    }
+}
+
+
+
+body {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: #003366;
+}
+
+/* HEADERS */
+.header-title {
+    text-align: center;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.sub-header {
+    text-align: center;
+    font-size: 14px;
+    margin-top: -6px;
+}
+
+.section-title {
+    font-size: 15px;
+    font-weight: bold;
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
+
+/* INFO BOXES */
+.info-box {
+    background: #e8edf5;
+    padding: 20px;
+    border-radius: 3px;
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+/* BARS */
+.blue-bar {
+    background: #00a3e0;
+    color: #fff;
+    padding: 6px 10px;
+    font-weight: bold;
+    margin-top: 25px;
+}
+
+.gray-box {
+    border: 1px solid #00a3e0;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+}
+
+/* TABLE */
+.table th, .table td {
+    border: 1px solid #00a3e0 !important;
+}
+
+/* IMAGE */
+.figure-title {
+    font-size: 13px;
+    font-weight: bold;
+    margin: 15px 0 6px;
+}
+
+.image-block img {
+    max-width: 100%;
+    height: auto;
+    margin-top: 10px;
+}
+.image-block {
+    text-align: center;
+    margin: 15px 0;
+}
+
+.image-block img {
+    max-width: 100%;
+    max-height: 400px;
+    border: 1px solid #00a3e0;
+    padding: 6px;
+}
+
+
+/* FOOTER TEXT */
+.footer {
+    font-size: 11px;
+    margin-top: 40px;
+}
+
+/* SIGNATURES */
+.signature-block {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 50px;
+}
+
+.signature-line {
+    border-top: 1px solid #000;
+    width: 200px;
+    margin-bottom: 5px;
+}
+.info-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+.info-table td {
+    vertical-align: top;
+    padding: 4px;
+}
+
+.info-row {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.info-label {
+    width: 45%;              /* 🔥 increase width */
+    background-color: #D9E2F3;
+    font-weight: bold;
+    padding: 10px 16px;      /* 🔥 more height + width */
+    border: 1px solid #ffffff;
+    color: #000000;
+    font-size: 15px;         /* 🔥 slightly bigger text */
+}
+
+.info-value {
+    width: 55%;              /* match label increase */
+    background-color: #ffffff;
+    padding: 10px 12px;
+    border: 1px solid #ffffff;
+    color: #110505;
+}
+
+.variant-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 15px;
+    font-size: 12px;
+}
+
+.variant-table th,
+.variant-table td {
+    border: 1px solid #00a3e0;
+    padding: 6px 8px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.variant-table th {
+    background-color: #00a3e0;
+    font-weight: bold;
+    color: #ffffff;
+}
+table {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<h4 class="header-title">
+    Genomics and Molecular Medicine Unit<br>
+    CSIR – Institute of Genomics and Integrative Biology (CSIR-IGIB)
+</h4>
+
+<p class="sub-header">
+    South Campus, Mathura Road, New Delhi-110025
+</p>
+
+<div class="section-title">RESEARCH REPORT</div>
+
+<!-- IDENTIFIERS -->
+<table class="info-table">
+    <tr>
+        <td>
+            <table class="info-row">
+                <tr>
+                    <td class="info-label">Sample ID</td>
+                    <td class="info-value">{{ patient.sample_id }}</td>
+                </tr>
+                <tr>
+                    <td class="info-label">Referred by</td>
+                    <td class="info-value">{{ patient.clinician }}</td>
+                </tr>
+            </table>
+        </td>
+
+        <td>
+            <table class="info-row">
+                <tr>
+                    <td class="info-label">Data Received</td>
+                    <td class="info-value">{{ patient.received_date }}</td>
+                </tr>
+                <tr>
+                    <td class="info-label">Hospital Ref ID</td>
+                    <td class="info-value">{{ patient.hospital_ref_id }}</td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+
+    <tr>
+        <td>
+            <table class="info-row">
+                <tr>
+                    <td class="info-label">Name</td>
+                    <td class="info-value">{{ patient.name }}</td>
+                </tr>
+            </table>
+        </td>
+
+        <td>
+            <table class="info-row">
+                <tr>
+                    <td class="info-label">Report on</td>
+                    <td class="info-value">{{ patient.report_date }}</td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+
+    <tr>
+        <td>
+            <table class="info-row">
+                <tr>
+                    <td class="info-label">Age</td>
+                    <td class="info-value">{{ patient.age }}</td>
+                </tr>
+            </table>
+        </td>
+
+        <td>
+            <table class="info-row">
+                <tr>
+                    <td class="info-label">Place</td>
+                    <td class="info-value">{{ patient.place }}</td>
+                </tr>
+            </table>
+        </td>
+        <td>
+            <table class="info-row">
+                <tr>
+                    <td class="info-label">Sex</td>
+                    <td class="info-value">{{ patient.sex }}</td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+
+
+<!-- TEST -->
+<div class="blue-bar">TEST PERFORMED</div>
+<div class="gray-box">{{ patient.test_performed }}</div>
+
+<!-- INDICATION -->
+<div class="blue-bar">INDICATION</div>
+<div class="gray-box">{{ patient.indication }}</div>
+
+
+
+
+<!-- VARIANT -->
+<div class="section-title">Variant Relevant to Indication</div>
+
+<table class="variant-table">
+    <tr>
+        <th>Gene</th>
+        <th>Variant</th>
+        <th>Zygosity</th>
+        <th>Disease</th>
+        <th>Inheritance</th>
+        <th>Classification</th>
+    </tr>
+    <tr>
+        <td>{{ variant.gene }}</td>
+        <td>{{ variant.variant }}</td>
+        <td>{{ variant.zygosity }}</td>
+        <td>{{ variant.disease }}</td>
+        <td>{{ variant.inheritance }}</td>
+         <td>{{ variant.classification }}</td>
+    </tr>
+</table>
+
+
+<!-- DESCRIPTION -->
+<div class="section-title">CLINICAL CORRELATION AND INTERPRETATION</div>
+
+<!-- CLINICAL FEATURES -->
+<div class="section-title">Clinical Features at Presentation</div>
+
+
+<p>{{ patient.para_one }}</p>
+
+<p>{{ patient.para_two }}</p>
+
+
+<div class="section-title">Recommendation</div>
+<p>{{ patient.recommendation }}</p>
+
+<!-- TEST METHODOLOGY -->
+<div class="section-title">TEST METHODOLOGY</div>
+
+
+<ul>
+    <li>{{ patient.methodology }}</li>
+</ul>
+
+<!-- LIMITATIONS -->
+<div class="section-title">Limitations</div>
+<p>{{ patient.limitations }}</p>
+
+
+
+
+
+<!-- REFERENCES -->
+<div class="section-title">References</div>
+
+<ul style="padding-left: 20px;">
+    {% for ref in references_list %}
+        <li style="margin-bottom: 10px;">
+            {{ ref }}
+        </li>
+    {% endfor %}
+</ul>
+
+<!-- IMAGES SECTION -->
+{% if igv_url %}
+<div class="figure-title">
+    Figure 2: Graphical representation of the likely pathogenic variant identified in {{ patient.sample_id }}
+</div>
+<div class="image-block">
+    <img src="{{ igv_url }}" alt="IGV Image">
+</div>
+{% endif %}
+
+{% if sanger_url %}
+<div class="figure-title">
+    Figure 3: Sanger Validation for {{ patient.sample_id }}
+</div>
+<div class="image-block">
+    <img src="{{ sanger_url }}" alt="Sanger Image">
+</div>
+{% endif %}
+
+{% if pedigree_url %}
+<div class="figure-title">
+    Figure 1: Pedigree of {{ patient.sample_id }}
+</div>
+<div class="image-block">
+    <img src="{{ pedigree_url }}" alt="Pedigree Image">
+</div>
+{% endif %}
+<!-- IMAGES SECTION -->
+
+{% if pedigree_image or igv_image or sanger_image %}
+<div class="section-title">
+    Sample ID: {{ patient.sample_id }}
+</div>
+{% endif %}
+
+{% if pedigree_image %}
+<div class="figure-title">
+    Figure 1: Pedigree of {{ patient.sample_id }}
+</div>
+<div class="image-block">
+    <img src="{{ pedigree_image }}" alt="Pedigree Image">
+</div>
+{% endif %}
+
+{% if igv_image %}
+<div class="figure-title">
+    Figure 2: Graphical representation of the likely pathogenic variant identified in {{ patient.sample_id }}
+</div>
+<div class="image-block">
+    <img src="{{ igv_image }}" alt="IGV Image">
+</div>
+{% endif %}
+
+{% if sanger_image %}
+<div class="figure-title">
+    Figure 3: Sanger Validation for {{ patient.sample_id }}
+</div>
+<div class="image-block">
+    <img src="{{ sanger_image }}" alt="Sanger Image">
+</div>
+{% endif %}
+
+<br>
+<br>
+
+<!-- PRIMER TABLE TITLE -->
+<h4 style="font-size: 14px; margin-bottom: 25px;">
+    Table 1 : List of primer used for sanger validation
+</h4>
+
+<!-- PRIMER TABLE -->
+<table class="table table-bordered text-center align-middle"
+       style="width: 70%; font-size: 13px; margin-bottom: 40px;">
+
+    <thead style="background:#00a3e0; color:white;">
+        <tr>
+            <th>Primer Name</th>
+            <th>Sequence</th>
+            <th>Tm</th>
+            <th>Product Size</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr>
+            <td>S_MARCA2_FP</td>
+            <td>CAGGACGTCAGCTGCAT</td>
+            <td>60.2</td>
+            <td>207bp</td>
+        </tr>
+
+        <tr>
+            <td>S_MARCA2_RP</td>
+            <td>CTTTGGTCGAAAGTCCCG</td>
+            <td>63.6</td>
+            <td></td>
+        </tr>
+    </tbody>
+</table>
+<!-- FORCE LAST PAGE -->
+<div style="page-break-before: always;"></div>
+
+<!-- END OF REPORT FOOTER -->
+<div style="
+    text-align: center;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 50px;
+">
+    ---------------------End of Report----------------------
+</div>
+
+
+
+</body>
+</html>
